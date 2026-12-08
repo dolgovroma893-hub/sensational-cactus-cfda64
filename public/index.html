@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>Roman UC Shop</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><a class="logo" href="/">ROMAN <span>UC SHOP</span></a>
+<select id="lang" aria-label="Language">
+<option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option><option value="de">DE</option>
+</select></header>
+<main>
+<section class="hero">
+<div class="eyebrow" data-i18n="eyebrow">PUBG MOBILE UC STORE</div>
+<h1>ROMAN <span style="color:var(--gold)">UC SHOP</span></h1>
+<p data-i18n="tagline">Твой UC. Твоя битва. Твоя победа.</p>
+<a class="btn" href="#packages" data-i18n="browse">Смотреть пакеты UC</a>
+</section>
+<section id="packages">
+<h2 data-i18n="packs">Пакеты UC</h2><p class="sub" data-i18n="sub">Цены в гривнах. Оплата переводом по реквизитам — UC зачисляются после подтверждения.</p>
+<div class="grid" id="cards"></div>
+</section>
+<section class="my-orders" id="myOrders" hidden>
+<h2 data-i18n="myOrders">Мои заказы</h2>
+<div class="order-list" id="orderList"></div>
+</section>
+<section class="info">
+<article><h3 data-i18n="howTitle">Как это работает</h3><p data-i18n="howText">Выберите пакет, укажите PUBG Mobile ID и сервер, оплатите по реквизитам.</p></article>
+<article><h3 data-i18n="supportTitle">Поддержка</h3><p><span data-i18n="supportText">Пишите нам в Telegram:</span> <a href="https://t.me/ROMANUCSHOPbot" target="_blank" rel="noopener">@ROMANUCSHOPbot</a></p></article>
+<article><h3 data-i18n="secureTitle">Безопасность</h3><p data-i18n="secureText">Мы никогда не просим пароль от игрового аккаунта — только ID и сервер.</p></article>
+</section>
+<div class="notice" data-i18n="notice">ROMAN UC SHOP — независимый магазин.</div>
+</main>
+<footer>© <span id="year"></span> ROMAN UC SHOP · <span data-i18n="footer">Независимый магазин. Неофициальный сайт PUBG MOBILE.</span></footer>
+
+<dialog class="sheet" id="checkout" aria-labelledby="coTitle">
+<form id="orderForm" novalidate>
+  <div class="sheet-head">
+    <div><div class="eyebrow">PUBG MOBILE</div><h2 id="coTitle" data-i18n="coTitle">Оформление заказа</h2></div>
+    <button type="button" class="x" id="closeSheet" aria-label="Close">×</button>
+  </div>
+  <div class="summary"><div class="amount" id="coUc"></div><div><div class="hint" data-i18n="total">К оплате</div><div class="price" id="coPrice"></div></div></div>
+  <div class="field">
+    <label for="playerId" data-i18n="playerId">PUBG Mobile ID</label>
+    <input id="playerId" name="playerId" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="15" placeholder="5123456789" required>
+    <span class="hint" data-i18n="playerIdHint">Только цифры. ID есть в профиле в игре.</span>
+  </div>
+  <div class="field">
+    <label for="server" data-i18n="server">Сервер</label>
+    <select id="server" name="server" required><option value="" data-i18n="serverPick">Выберите сервер</option></select>
+  </div>
+  <div class="field">
+    <label for="contact" data-i18n="contact">Telegram или телефон (необязательно)</label>
+    <input id="contact" name="contact" autocomplete="off" maxlength="64" placeholder="@username">
+    <span class="hint" data-i18n="contactHint">Чтобы продавец мог связаться с вами.</span>
+  </div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="safe" data-i18n="noPassword">🔒 Мы никогда не просим пароль от аккаунта — только ID и сервер.</div>
+  <div class="err" id="formErr" role="alert"></div>
+  <button class="btn" type="submit" id="submitBtn" data-i18n="submit">Оформить заказ</button>
+</form>
+</dialog>
+
+<script src="/assets/i18n.js"></script>
+<script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+window.I18N = {
+ru:{eyebrow:"PUBG MOBILE UC STORE",tagline:"Твой UC. Твоя битва. Твоя победа.",browse:"Смотреть пакеты UC",packs:"Пакеты UC",sub:"Цены в гривнах. Оплата переводом по реквизитам — UC зачисляются после подтверждения.",howTitle:"Как это работает",howText:"Выберите пакет, укажите PUBG Mobile ID и сервер, оплатите по реквизитам. Статус заказа виден на сайте и в Telegram.",supportTitle:"Поддержка",supportText:"Пишите нам в Telegram:",secureTitle:"Безопасность",secureText:"Мы никогда не просим пароль от игрового аккаунта — только ID и сервер.",notice:"ROMAN UC SHOP — независимый магазин. UC зачисляются вручную после подтверждения оплаты продавцом. Никому не сообщайте пароль от аккаунта.",footer:"Независимый магазин. Неофициальный сайт PUBG MOBILE.",buy:"Купить",soon:"Скоро",units:"UC",desc:"Пополнение по ID игрока",
+coTitle:"Оформление заказа",playerId:"PUBG Mobile ID",playerIdHint:"Только цифры. ID есть в профиле в игре.",server:"Сервер",serverPick:"Выберите сервер",contact:"Telegram или телефон (необязательно)",contactHint:"Чтобы продавец мог связаться с вами.",noPassword:"🔒 Мы никогда не просим пароль от аккаунта — только ID и сервер.",submit:"Оформить заказ",sending:"Отправляем…",close:"Закрыть",total:"К оплате",
+errPlayerId:"Введите корректный PUBG ID (5–15 цифр).",errServer:"Выберите сервер.",errRate:"Слишком много заказов. Попробуйте через несколько минут.",errGeneric:"Не удалось оформить заказ. Попробуйте ещё раз.",myOrders:"Мои заказы",
+order:"Заказ №",st_new:"Ожидает оплаты",st_paid:"Оплата подтверждена",st_completed:"Выполнен",st_cancelled:"Отменён",stepCreated:"Создан",stepPaid:"Оплачен",stepDone:"Выполнен",
+txt_new:"Оплатите заказ по реквизитам ниже. После проверки продавец подтвердит оплату.",txt_paid:"Оплата подтверждена. UC скоро будут зачислены на ваш аккаунт.",txt_completed:"UC зачислены на ваш аккаунт. Спасибо за покупку!",txt_cancelled:"Заказ отменён. Если есть вопросы — напишите продавцу в Telegram.",
+detPackage:"Пакет",detAmount:"Сумма",detPlayer:"PUBG ID",detServer:"Сервер",detCreated:"Создан",payTitle:"Оплата",payText:"Переведите точную сумму по реквизитам и укажите номер заказа в комментарии к платежу.",payComment:"Комментарий к платежу",payMissing:"Реквизиты для оплаты пришлёт продавец — подключите Telegram-уведомления ниже.",copy:"Копировать",copied:"Скопировано",iPaid:"Я оплатил(а)",paidReported:"Спасибо! Продавец проверит поступление и подтвердит оплату.",
+tgTitle:"Уведомления о статусе",tgText:"Подключите Telegram-бота — он пришлёт сообщение, когда оплата будет подтверждена и заказ выполнен.",tgBtn:"Получать уведомления в Telegram",tgLinked:"✅ Telegram подключён — уведомления придут от @ROMANUCSHOPbot.",statusChanged:"Статус заказа обновлён",notFound:"Заказ не найден. Проверьте ссылку.",backHome:"← К пакетам UC",saveLink:"Страница обновляется автоматически. Сохраните ссылку, чтобы вернуться к заказу.",loading:"Загрузка…"},
+uk:{eyebrow:"МАГАЗИН UC PUBG MOBILE",tagline:"Твій UC. Твоя битва. Твоя перемога.",browse:"Переглянути пакети UC",packs:"Пакети UC",sub:"Ціни в гривнях. Оплата переказом за реквізитами — UC зараховуються після підтвердження.",howTitle:"Як це працює",howText:"Оберіть пакет, вкажіть PUBG Mobile ID і сервер, оплатіть за реквізитами. Статус замовлення видно на сайті та в Telegram.",supportTitle:"Підтримка",supportText:"Пишіть нам у Telegram:",secureTitle:"Безпека",secureText:"Ми ніколи не просимо пароль від ігрового облікового запису — лише ID і сервер.",notice:"ROMAN UC SHOP — незалежний магазин. UC зараховуються вручну після підтвердження оплати продавцем. Нікому не повідомляйте пароль від облікового запису.",footer:"Незалежний магазин. Неофіційний сайт PUBG MOBILE.",buy:"Купити",soon:"Незабаром",units:"UC",desc:"Поповнення за ID гравця",
+coTitle:"Оформлення замовлення",playerId:"PUBG Mobile ID",playerIdHint:"Лише цифри. ID є в профілі у грі.",server:"Сервер",serverPick:"Оберіть сервер",contact:"Telegram або телефон (необов’язково)",contactHint:"Щоб продавець міг зв’язатися з вами.",noPassword:"🔒 Ми ніколи не просимо пароль від облікового запису — лише ID і сервер.",submit:"Оформити замовлення",sending:"Надсилаємо…",close:"Закрити",total:"До сплати",
+errPlayerId:"Введіть коректний PUBG ID (5–15 цифр).",errServer:"Оберіть сервер.",errRate:"Забагато замовлень. Спробуйте за кілька хвилин.",errGeneric:"Не вдалося оформити замовлення. Спробуйте ще раз.",myOrders:"Мої замовлення",
+order:"Замовлення №",st_new:"Очікує оплати",st_paid:"Оплату підтверджено",st_completed:"Виконано",st_cancelled:"Скасовано",stepCreated:"Створено",stepPaid:"Оплачено",stepDone:"Виконано",
+txt_new:"Оплатіть замовлення за реквізитами нижче. Після перевірки продавець підтвердить оплату.",txt_paid:"Оплату підтверджено. UC незабаром буде зараховано на ваш обліковий запис.",txt_completed:"UC зараховано на ваш обліковий запис. Дякуємо за покупку!",txt_cancelled:"Замовлення скасовано. Якщо маєте запитання — напишіть продавцю в Telegram.",
+detPackage:"Пакет",detAmount:"Сума",detPlayer:"PUBG ID",detServer:"Сервер",detCreated:"Створено",payTitle:"Оплата",payText:"Перекажіть точну суму за реквізитами та вкажіть номер замовлення в коментарі до платежу.",payComment:"Коментар до платежу",payMissing:"Реквізити для оплати надішле продавець — підключіть Telegram-сповіщення нижче.",copy:"Копіювати",copied:"Скопійовано",iPaid:"Я оплатив(ла)",paidReported:"Дякуємо! Продавець перевірить надходження та підтвердить оплату.",
+tgTitle:"Сповіщення про статус",tgText:"Підключіть Telegram-бота — він надішле повідомлення, коли оплату буде підтверджено й замовлення виконано.",tgBtn:"Отримувати сповіщення в Telegram",tgLinked:"✅ Telegram підключено — сповіщення надійдуть від @ROMANUCSHOPbot.",statusChanged:"Статус замовлення оновлено",notFound:"Замовлення не знайдено. Перевірте посилання.",backHome:"← До пакетів UC",saveLink:"Сторінка оновлюється автоматично. Збережіть посилання, щоб повернутися до замовлення.",loading:"Завантаження…"},
+en:{eyebrow:"PUBG MOBILE UC STORE",tagline:"Your UC. Your Battle. Your Victory.",browse:"Browse UC packages",packs:"UC packages",sub:"Prices in UAH. Pay by bank transfer — UC is delivered once payment is confirmed.",howTitle:"How it works",howText:"Pick a package, enter your PUBG Mobile ID and server, then pay by transfer. Track your order on the site and in Telegram.",supportTitle:"Support",supportText:"Message us on Telegram:",secureTitle:"Security",secureText:"We never ask for your game account password — only your ID and server.",notice:"ROMAN UC SHOP is an independent store. UC is delivered manually after the seller confirms your payment. Never share your account password with anyone.",footer:"Independent store. Not an official PUBG MOBILE website.",buy:"Buy",soon:"Coming soon",units:"UC",desc:"Top-up by player ID",
+coTitle:"Checkout",playerId:"PUBG Mobile ID",playerIdHint:"Digits only. You can find it in your in-game profile.",server:"Server",serverPick:"Choose a server",contact:"Telegram or phone (optional)",contactHint:"So the seller can reach you.",noPassword:"🔒 We never ask for your account password — only your ID and server.",submit:"Place order",sending:"Sending…",close:"Close",total:"To pay",
+errPlayerId:"Enter a valid PUBG ID (5–15 digits).",errServer:"Choose a server.",errRate:"Too many orders. Please try again in a few minutes.",errGeneric:"Couldn't place the order. Please try again.",myOrders:"My orders",
+order:"Order #",st_new:"Awaiting payment",st_paid:"Payment confirmed",st_completed:"Completed",st_cancelled:"Cancelled",stepCreated:"Created",stepPaid:"Paid",stepDone:"Delivered",
+txt_new:"Pay using the details below. The seller confirms your payment after checking it.",txt_paid:"Payment confirmed. Your UC will be delivered shortly.",txt_completed:"UC has been delivered to your account. Thank you!",txt_cancelled:"This order was cancelled. Questions? Message the seller on Telegram.",
+detPackage:"Package",detAmount:"Amount",detPlayer:"PUBG ID",detServer:"Server",detCreated:"Created",payTitle:"Payment",payText:"Transfer the exact amount using these details and put the order number in the payment comment.",payComment:"Payment comment",payMissing:"The seller will send payment details — connect Telegram notifications below.",copy:"Copy",copied:"Copied",iPaid:"I've paid",paidReported:"Thanks! The seller will check the transfer and confirm your payment.",
+tgTitle:"Status notifications",tgText:"Connect the Telegram bot to get a message when your payment is confirmed and the order is delivered.",tgBtn:"Get notifications in Telegram",tgLinked:"✅ Telegram connected — updates will come from @ROMANUCSHOPbot.",statusChanged:"Order status updated",notFound:"Order not found. Please check the link.",backHome:"← Back to UC packages",saveLink:"This page updates automatically. Save the link to come back to your order.",loading:"Loading…"},
+de:{eyebrow:"PUBG MOBILE UC-SHOP",tagline:"Dein UC. Dein Kampf. Dein Sieg.",browse:"UC-Pakete ansehen",packs:"UC-Pakete",sub:"Preise in UAH. Bezahlung per Überweisung — UC werden nach Bestätigung gutgeschrieben.",howTitle:"So funktioniert es",howText:"Paket wählen, PUBG-Mobile-ID und Server angeben, per Überweisung bezahlen. Den Status siehst du auf der Website und in Telegram.",supportTitle:"Support",supportText:"Schreib uns auf Telegram:",secureTitle:"Sicherheit",secureText:"Wir fragen nie nach deinem Spielkonto-Passwort — nur nach ID und Server.",notice:"ROMAN UC SHOP ist ein unabhängiger Shop. UC werden manuell gutgeschrieben, nachdem der Verkäufer die Zahlung bestätigt hat. Gib dein Passwort niemals weiter.",footer:"Unabhängiger Shop. Keine offizielle PUBG-MOBILE-Website.",buy:"Kaufen",soon:"Demnächst",units:"UC",desc:"Aufladung per Spieler-ID",
+coTitle:"Bestellung",playerId:"PUBG-Mobile-ID",playerIdHint:"Nur Ziffern. Du findest sie in deinem Profil im Spiel.",server:"Server",serverPick:"Server wählen",contact:"Telegram oder Telefon (optional)",contactHint:"Damit der Verkäufer dich erreichen kann.",noPassword:"🔒 Wir fragen nie nach deinem Passwort — nur nach ID und Server.",submit:"Bestellen",sending:"Wird gesendet…",close:"Schließen",total:"Zu zahlen",
+errPlayerId:"Gib eine gültige PUBG-ID ein (5–15 Ziffern).",errServer:"Wähle einen Server.",errRate:"Zu viele Bestellungen. Bitte versuche es in ein paar Minuten erneut.",errGeneric:"Bestellung fehlgeschlagen. Bitte versuche es erneut.",myOrders:"Meine Bestellungen",
+order:"Bestellung #",st_new:"Wartet auf Zahlung",st_paid:"Zahlung bestätigt",st_completed:"Abgeschlossen",st_cancelled:"Storniert",stepCreated:"Erstellt",stepPaid:"Bezahlt",stepDone:"Geliefert",
+txt_new:"Bezahle mit den Daten unten. Der Verkäufer bestätigt die Zahlung nach der Prüfung.",txt_paid:"Zahlung bestätigt. Deine UC werden in Kürze gutgeschrieben.",txt_completed:"Die UC wurden deinem Konto gutgeschrieben. Danke!",txt_cancelled:"Diese Bestellung wurde storniert. Fragen? Schreib dem Verkäufer auf Telegram.",
+detPackage:"Paket",detAmount:"Betrag",detPlayer:"PUBG-ID",detServer:"Server",detCreated:"Erstellt",payTitle:"Bezahlung",payText:"Überweise den genauen Betrag mit diesen Daten und gib die Bestellnummer im Verwendungszweck an.",payComment:"Verwendungszweck",payMissing:"Der Verkäufer sendet dir die Zahlungsdaten — verbinde unten die Telegram-Benachrichtigungen.",copy:"Kopieren",copied:"Kopiert",iPaid:"Ich habe bezahlt",paidReported:"Danke! Der Verkäufer prüft den Eingang und bestätigt die Zahlung.",
+tgTitle:"Status-Benachrichtigungen",tgText:"Verbinde den Telegram-Bot, um eine Nachricht zu bekommen, wenn die Zahlung bestätigt und die Bestellung geliefert ist.",tgBtn:"Benachrichtigungen in Telegram",tgLinked:"✅ Telegram verbunden — Updates kommen von @ROMANUCSHOPbot.",statusChanged:"Bestellstatus aktualisiert",notFound:"Bestellung nicht gefunden. Bitte prüfe den Link.",backHome:"← Zurück zu den UC-Paketen",saveLink:"Diese Seite aktualisiert sich automatisch. Speichere den Link, um zur Bestellung zurückzukehren.",loading:"Wird geladen…"}
+};
+
+window.Shop = (() => {
+  const saved = localStorage.getItem("lang");
+  let lang = window.I18N[saved] ? saved : "ru";
+  const listeners = [];
+  const t = (k) => (window.I18N[lang] && window.I18N[lang][k]) ?? window.I18N.ru[k] ?? k;
+  const apply = () => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    listeners.forEach((fn) => fn(lang));
+  };
+  const sel = document.getElementById("lang");
+  if (sel) {
+    sel.value = lang;
+    sel.addEventListener("change", (e) => { lang = e.target.value; localStorage.setItem("lang", lang); apply(); });
+  }
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+  const toastEl = document.createElement("div");
+  toastEl.className = "toast"; toastEl.setAttribute("role", "status");
+  document.body.appendChild(toastEl);
+  let toastTimer;
+  const toast = (msg) => {
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uc = (n) => `${Number(n).toLocaleString(lang === "de" ? "de-DE" : "en-US")} ${t("units")}`;
+  const uah = (n) => `${Number(n).toLocaleString("uk-UA")} ₴`;
+  const myOrders = {
+    list: () => { try { return JSON.parse(localStorage.getItem("orders") || "[]"); } catch { return []; } },
+    add(o) {
+      const list = this.list().filter((x) => x.token !== o.token);
+      list.unshift({ token: o.token, number: o.number, packageUc: o.packageUc, priceUah: o.priceUah });
+      localStorage.setItem("orders", JSON.stringify(list.slice(0, 20)));
+    },
+  };
+  return { t, apply, onLang: (fn) => listeners.push(fn), lang: () => lang, toast, esc, uc, uah, myOrders };
+})();

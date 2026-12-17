@@ -42,6 +42,20 @@ const ADMIN_STATUS: Record<string, string> = {
   cancelled: "❌ Отменён",
 };
 
+const SUPPLIER_STATUS: Record<string, string> = {
+  preparing: "Подготовка выдачи",
+  preparation_failed: "Заказ не отправлен — проверьте ошибку перед повтором",
+  submission_unknown: "Результат отправки неизвестен — не создавайте дубликат",
+  not_created: "Заказ у поставщика не создан",
+  awaiting_fulfillment: "Ожидает зачисления UC",
+  fulfilled: "Зачисление подтверждено",
+  failed: "Выдача не состоялась",
+};
+
+export const canCancel = (order: Order) => (order.status === "new" || order.status === "paid") &&
+  (!order.supplierSubmittedAt || order.supplierStatus === "failed" ||
+    (order.supplierStatus === "not_created" && !order.supplierOrderId));
+
 export function adminText(o: Order): string {
   const lines = [
     `🛒 <b>Заказ №${orderNumber(o.id)}</b>`,
@@ -55,11 +69,15 @@ export function adminText(o: Order): string {
   lines.push(`🔔 Уведомления покупателю: ${o.buyerChatId ? "Telegram подключён" : "только на сайте"}`);
   if (o.paymentReportedAt && o.status === "new") lines.push("", "💸 <b>Покупатель сообщил, что оплатил</b>");
   lines.push("", `Статус: <b>${ADMIN_STATUS[o.status] ?? o.status}</b>`);
+  if (o.supplierStatus) lines.push(`Kupikod: ${esc(SUPPLIER_STATUS[o.supplierStatus] ?? o.supplierStatus)}`);
+  if (o.supplierOrderId) lines.push(`Заказ Kupikod: <code>${esc(o.supplierOrderId)}</code>`);
+  else if (o.supplierQuoteId && o.supplierStatus === "submission_unknown") lines.push(`Quote: <code>${esc(o.supplierQuoteId)}</code>`);
+  if (o.supplierLastError) lines.push(`Код ошибки: <code>${esc(o.supplierLastError)}</code>`);
   return lines.join("\n");
 }
 
 export function adminKeyboard(o: Order, confirmCancel = false) {
-  if (confirmCancel) {
+  if (confirmCancel && canCancel(o)) {
     return {
       inline_keyboard: [
         [
@@ -71,11 +89,27 @@ export function adminKeyboard(o: Order, confirmCancel = false) {
   }
   const rows: { text: string; callback_data: string }[][] = [];
   if (o.status === "new") rows.push([{ text: "✅ Подтвердить оплату", callback_data: `pay:${o.id}` }]);
-  if (o.status === "new" || o.status === "paid") {
-    rows.push([{ text: "📦 Выполнить заказ", callback_data: `done:${o.id}` }]);
+  if (o.status === "paid" && o.supplierIdempotencyKey && !o.supplierSubmittedAt) {
+    rows.push([{ text: "🔄 Повторить подготовку Kupikod", callback_data: `supplier_prepare:${o.id}` }]);
+  }
+  if (o.status === "paid" && o.supplierSubmittedAt && o.supplierStatus !== "not_created" && o.supplierStatus !== "failed") {
+    rows.push([{ text: "🔎 Проверить статус Kupikod", callback_data: `supplier_check:${o.id}` }]);
+  }
+  if (canCancel(o)) {
     rows.push([{ text: "❌ Отменить заказ", callback_data: `cancel:${o.id}` }]);
   }
   return { inline_keyboard: rows };
+}
+
+export async function refreshAdminMessage(order: Order) {
+  if (!order.adminMessageId || !adminChatId()) return;
+  await tg("editMessageText", {
+    chat_id: adminChatId(),
+    message_id: order.adminMessageId,
+    text: adminText(order),
+    parse_mode: "HTML",
+    reply_markup: adminKeyboard(order),
+  });
 }
 
 const BUYER: Record<Lang, Record<string, (o: Order) => string>> = {

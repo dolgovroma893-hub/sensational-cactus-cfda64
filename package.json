@@ -13,6 +13,7 @@
   "homepage": "https://github.com/dolgovroma893-hub/sensational-cactus-cfda64#readme",
   "dependencies": {
     "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^7.0.0",
     "@netlify/server": "^0.1.6",
     "drizzle-orm": "^1.0.0-beta.22"
   },

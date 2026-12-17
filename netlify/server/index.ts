@@ -3,13 +3,19 @@ import type { Config, Context } from "@netlify/server";
 import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "../../db/index.ts";
 import { orders, type Order } from "../../db/schema.ts";
-import { BOT_USERNAME, LANGS, PACKAGES, SERVERS, orderNumber, type Lang, type Status } from "./catalog.ts";
+import { environmentFor, webhookEvent } from "../lib/kupikod-client.ts";
+import {
+  confirmPayment, queueWebhook, reconcileOrder, reconcileWebhook, safeCancellation, submitOrder,
+} from "../lib/kupikod-fulfillment.ts";
+import { BOT_USERNAME, LANGS, PACKAGES, SERVERS, orderNumber, type Lang } from "./catalog.ts";
 import {
   adminChatId,
   adminKeyboard,
   adminText,
   botLink,
+  canCancel,
   notifyBuyer,
+  refreshAdminMessage,
   telegramReady,
   tg,
   webhookSecret,
@@ -71,17 +77,6 @@ async function findByToken(token: string) {
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null;
   const [o] = await db.select().from(orders).where(eq(orders.token, token)).limit(1);
   return o ?? null;
-}
-
-async function refreshAdminMessage(o: Order) {
-  if (!o.adminMessageId || !adminChatId()) return;
-  await tg("editMessageText", {
-    chat_id: adminChatId(),
-    message_id: o.adminMessageId,
-    text: adminText(o),
-    parse_mode: "HTML",
-    reply_markup: adminKeyboard(o),
-  });
 }
 
 // ---------------------------------------------------------------------------
@@ -176,27 +171,32 @@ async function reportPayment(token: string) {
 // ---------------------------------------------------------------------------
 // Telegram webhook
 // ---------------------------------------------------------------------------
-async function transition(id: number, from: Status[], to: Status) {
-  const [o] = await db
-    .update(orders)
-    .set({ status: to, updatedAt: new Date() })
-    .where(and(eq(orders.id, id), inArray(orders.status, from)))
-    .returning();
-  return o ?? null;
+function background(context: Context, task: Promise<unknown>) {
+  context.waitUntil(task.catch(() => console.error("Kupikod background task failed")));
 }
 
-async function handleCallback(cq: any, siteUrl: string) {
+async function handleCallback(cq: any, siteUrl: string, context: Context) {
   const answer = (text: string, show_alert = false) =>
     tg("answerCallbackQuery", { callback_query_id: cq.id, text, show_alert });
 
   const chatId = String(cq.message?.chat?.id ?? "");
-  if (!adminChatId() || chatId !== adminChatId()) return answer("Нет доступа", true);
+  const userId: unknown = cq.from?.id;
+  if (!adminChatId() || chatId !== adminChatId() || typeof userId !== "number" || !Number.isSafeInteger(userId)) {
+    return answer("Нет доступа", true);
+  }
+  if (cq.message.chat.type === "private") {
+    if (String(userId) !== chatId) return answer("Нет доступа", true);
+  } else {
+    const member = await tg<{ status: string }>("getChatMember", { chat_id: chatId, user_id: userId });
+    if (member?.status !== "creator" && member?.status !== "administrator") return answer("Нет доступа", true);
+  }
 
   const [action, idStr] = String(cq.data ?? "").split(":");
   const id = Number(idStr);
   const [order] = Number.isInteger(id) ? await db.select().from(orders).where(eq(orders.id, id)).limit(1) : [];
   if (!order) return answer("Заказ не найден", true);
 
+  const environment = environmentFor(context.deploy?.context);
   const messageId = cq.message.message_id;
   const edit = (o: Order, confirmCancel = false) =>
     tg("editMessageText", {
@@ -207,29 +207,50 @@ async function handleCallback(cq: any, siteUrl: string) {
       reply_markup: adminKeyboard(o, confirmCancel),
     });
 
-  const apply = async (from: Status[], to: Status, done: string) => {
-    const updated = await transition(order.id, from, to);
-    if (!updated) {
-      await edit(order);
-      return answer("Статус заказа уже изменён", true);
-    }
-    await edit(updated);
-    await notifyBuyer(updated, to as "paid" | "completed" | "cancelled", siteUrl);
-    return answer(done);
-  };
-
   switch (action) {
-    case "pay":
-      return apply(["new"], "paid", "Оплата подтверждена");
+    case "pay": {
+      const paid = await confirmPayment(id, environment);
+      if (!paid) return answer("Оплата уже подтверждена или заказ закрыт", true);
+      background(context, (async () => {
+        await Promise.all([edit(paid), notifyBuyer(paid, "paid", siteUrl)]);
+        await submitOrder(paid, environment, siteUrl);
+      })());
+      return answer("Оплата подтверждена");
+    }
     case "done":
-      if (order.status === "new") return answer("Сначала подтвердите оплату", true);
-      return apply(["paid"], "completed", "Заказ выполнен");
+      await edit(order);
+      return answer("Заказ закрывается после подтверждения Kupikod", true);
+    case "supplier_prepare":
+      if (order.status !== "paid" || !order.supplierIdempotencyKey || order.supplierSubmittedAt) {
+        return answer("Заказ уже отправлен или закрыт", true);
+      }
+      if (order.supplierStatus === "preparing" && Date.now() - order.updatedAt.getTime() < 60_000) {
+        return answer("Подготовка уже идёт");
+      }
+      background(context, submitOrder(order, environment, siteUrl));
+      return answer("Проверяю каталог Kupikod");
+    case "supplier_check":
+      background(context, (async () => {
+        try {
+          if (!await reconcileOrder(order, environment, siteUrl)) {
+            await tg("sendMessage", { chat_id: chatId, text: `По заказу №${orderNumber(id)} нет нового подтверждённого статуса Kupikod.` });
+          }
+        } catch {
+          await tg("sendMessage", { chat_id: chatId, text: `Не удалось проверить статус заказа №${orderNumber(id)} в Kupikod. Повторной отправки не было.` });
+        }
+      })());
+      return answer("Проверяю статус Kupikod");
     case "cancel":
-      if (order.status !== "new" && order.status !== "paid") return answer("Заказ уже закрыт", true);
+      if (!canCancel(order)) return answer("Отмена недоступна для закрытого заказа или пока результат Kupikod неясен", true);
       await edit(order, true);
       return answer("Подтвердите отмену");
-    case "cancel_yes":
-      return apply(["new", "paid"], "cancelled", "Заказ отменён");
+    case "cancel_yes": {
+      const [cancelled] = await db.update(orders).set({ status: "cancelled", updatedAt: new Date() })
+        .where(and(eq(orders.id, id), inArray(orders.status, ["new", "paid"]), safeCancellation)).returning();
+      if (!cancelled) return answer("Отмена недоступна: статус заказа изменился", true);
+      await Promise.all([edit(cancelled), notifyBuyer(cancelled, "cancelled", siteUrl)]);
+      return answer("Заказ отменён");
+    }
     case "back":
       await edit(order);
       return answer("");
@@ -292,12 +313,29 @@ async function telegramWebhook(req: Request, context: Context) {
   const update = await req.json().catch(() => null);
   const siteUrl = context.site?.url ? httpsOrigin(context.site.url) : "";
   try {
-    if (update?.callback_query) await handleCallback(update.callback_query, siteUrl);
+    if (update?.callback_query) await handleCallback(update.callback_query, siteUrl, context);
     else if (update?.message) await handleMessage(update.message, siteUrl);
   } catch (err) {
     console.error("Webhook handling failed", err);
   }
   return json({ ok: true }); // always 200 so Telegram doesn't retry forever
+}
+
+async function kupikodWebhook(req: Request, context: Context) {
+  const secret = process.env.KUPIKOD_WEBHOOK_SECRET;
+  if (!secret) return json({ error: "not_configured" }, 503);
+  if (Number(req.headers.get("content-length")) > 16_384) return json({ error: "too_large" }, 413);
+  const body = Buffer.from(await req.arrayBuffer());
+  if (body.length > 16_384) return json({ error: "too_large" }, 413);
+  const environment = environmentFor(context.deploy?.context);
+  const event = webhookEvent(req.headers, body, secret, environment);
+  if (!event) return json({ error: "invalid_webhook" }, 400);
+  if (event !== "ignored") {
+    const stored = await queueWebhook(event, environment);
+    const siteUrl = context.site?.url ? httpsOrigin(context.site.url) : "";
+    if (stored) background(context, reconcileWebhook(stored, environment, siteUrl));
+  }
+  return new Response(null, { status: 204 });
 }
 
 // ---------------------------------------------------------------------------
@@ -309,6 +347,7 @@ export default async function handler(req: Request, context: Context) {
 
   try {
     if (pathname === "/api/telegram/webhook" && method === "POST") return await telegramWebhook(req, context);
+    if (pathname === "/api/kupikod/webhook" && method === "POST") return await kupikodWebhook(req, context);
 
     ensureWebhook(context);
 

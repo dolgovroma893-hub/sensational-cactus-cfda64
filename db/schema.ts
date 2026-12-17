@@ -40,3 +40,11 @@ export const orders = pgTable(
 );
 
 export type Order = typeof orders.$inferSelect;
+
+export const kupikodWebhookEvents = pgTable("kupikod_webhook_events", {
+  id: text().primaryKey(),
+  orderId: text("order_id").notNull(),
+  environment: text().notNull(),
+  checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  processedAt: timestamp("processed_at", { withTimezone: true }),
+});
